@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { WidgetCard, LabeledTextArea, LabeledInput, ChipGroup, FileDropzone } from "@/components/widgets";
 
 type ApiResponse = { result?: string; error?: string };
 
@@ -55,10 +54,13 @@ function ResumeOptimizer() {
       subtitle="ATS-friendly rewrite, keyword gaps, and feedback"
       accent="bg-gradient-to-r from-blue-600 to-indigo-600"
     >
-      <WidgetCard title="Upload Resume" description="Image, PDF, DOCX, or TXT">
-        <FileDropzone
+      <div className="flex items-center gap-3">
+        <input
+          type="file"
           accept="image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
-          onFile={async (f) => {
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
             setLoading(true);
             try {
               const text = await uploadAndExtract(f);
@@ -69,10 +71,26 @@ function ResumeOptimizer() {
             setLoading(false);
           }}
         />
-      </WidgetCard>
-      <LabeledTextArea label="Resume Text" placeholder="Paste your resume text" value={resume} onChange={setResume} />
-      <LabeledTextArea label="What to emphasize or improve" helper="Skills, achievements, keywords, ATS" value={job} onChange={setJob} rows={5} />
-      <LabeledInput label="Preferred style/design" helper="Tone, format, sections, length" value={industry} onChange={setIndustry} />
+        <span className="text-xs text-slate-500">Upload resume (image, PDF, DOCX, or TXT)</span>
+      </div>
+      <textarea
+        className="w-full h-36 border rounded p-3"
+        placeholder="Paste your resume text"
+        value={resume}
+        onChange={(e) => setResume(e.target.value)}
+      />
+      <textarea
+        className="w-full h-28 border rounded p-3"
+        placeholder="Paste job description (preferred) or leave blank and specify industry below"
+        value={job}
+        onChange={(e) => setJob(e.target.value)}
+      />
+      <input
+        className="w-full border rounded p-3"
+        placeholder="Industry (e.g., Fintech, Healthcare, SaaS)"
+        value={industry}
+        onChange={(e) => setIndustry(e.target.value)}
+      />
       <button
         className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded p-3 disabled:opacity-60"
         disabled={loading}
@@ -108,9 +126,43 @@ function CoverLetterWriter() {
       subtitle="Tailored 250–400 words with quantifiable alignment"
       accent="bg-gradient-to-r from-emerald-600 to-teal-600"
     >
-      <LabeledTextArea label="Add Your Cover Letter" value={resume} onChange={setResume} />
-      <LabeledTextArea label="Job description" value={job} onChange={setJob} rows={5} />
-      <LabeledInput label="Company (optional)" value={company} onChange={setCompany} />
+      <div className="flex items-center gap-3">
+        <input
+          type="file"
+          accept="image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            setLoading(true);
+            try {
+              const text = await uploadAndExtract(f);
+              setResume(text);
+            } catch (err: any) {
+              alert(err.message || "Failed to extract text");
+            }
+            setLoading(false);
+          }}
+        />
+        <span className="text-xs text-slate-500">Upload resume (image, PDF, DOCX, or TXT)</span>
+      </div>
+      <textarea
+        className="w-full h-36 border rounded p-3"
+        placeholder="Paste your resume text"
+        value={resume}
+        onChange={(e) => setResume(e.target.value)}
+      />
+      <textarea
+        className="w-full h-28 border rounded p-3"
+        placeholder="Paste job description"
+        value={job}
+        onChange={(e) => setJob(e.target.value)}
+      />
+      <input
+        className="w-full border rounded p-3"
+        placeholder="Company (optional)"
+        value={company}
+        onChange={(e) => setCompany(e.target.value)}
+      />
       <button
         className="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded p-3 disabled:opacity-60"
         disabled={loading}
@@ -134,8 +186,8 @@ function CoverLetterWriter() {
 }
 
 function InterviewPrep() {
+  const [resume, setResume] = useState("");
   const [job, setJob] = useState("");
-  const [company, setCompany] = useState("");
   const [industry, setIndustry] = useState("");
   const [seniority, setSeniority] = useState("mid");
   const [loading, setLoading] = useState(false);
@@ -147,9 +199,43 @@ function InterviewPrep() {
       subtitle="Likely questions, model answers, elevator pitch, study plan"
       accent="bg-gradient-to-r from-violet-600 to-fuchsia-600"
     >
-      <LabeledInput label="Add Company" value={company} onChange={setCompany} />
-      <LabeledTextArea label="Job description" value={job} onChange={setJob} rows={4} />
-      <LabeledInput label="Industry" helper="e.g., Data Science, Product Mgmt" value={industry} onChange={setIndustry} />
+      <div className="flex items-center gap-3">
+        <input
+          type="file"
+          accept="image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            setLoading(true);
+            try {
+              const text = await uploadAndExtract(f);
+              setResume(text);
+            } catch (err: any) {
+              alert(err.message || "Failed to extract text");
+            }
+            setLoading(false);
+          }}
+        />
+        <span className="text-xs text-slate-500">Upload resume (image, PDF, DOCX, or TXT)</span>
+      </div>
+      <textarea
+        className="w-full h-28 border rounded p-3"
+        placeholder="Resume (optional)"
+        value={resume}
+        onChange={(e) => setResume(e.target.value)}
+      />
+      <textarea
+        className="w-full h-24 border rounded p-3"
+        placeholder="Job description (preferred) or leave blank and specify industry below"
+        value={job}
+        onChange={(e) => setJob(e.target.value)}
+      />
+      <input
+        className="w-full border rounded p-3"
+        placeholder="Industry (e.g., Data Science, Product Mgmt)"
+        value={industry}
+        onChange={(e) => setIndustry(e.target.value)}
+      />
       <select
         className="w-full border rounded p-3"
         value={seniority}
@@ -167,8 +253,7 @@ function InterviewPrep() {
           setOut("");
           setLoading(true);
           try {
-            const jobCombined = company ? `Company: ${company}\n${job}` : job;
-            const data = await postJson<ApiResponse>("/api/interview-prep", { job: jobCombined, industry, seniority });
+            const data = await postJson<ApiResponse>("/api/interview-prep", { resume, job, industry, seniority });
             setOut(data.result || "");
           } catch (e: any) {
             setOut(e.message || "Request failed");
@@ -187,6 +272,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="max-w-6xl mx-auto p-6 space-y-8">
+        <header className="rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white">
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold">ResumeLabs</h1>
+            <span className="text-xs opacity-80">AI tools for resume, cover letter, and interviews</span>
+          </div>
+        </header>
 
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <ResumeOptimizer />

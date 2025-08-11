@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const company: string = (body?.company || "").trim();
 
     if (!resume || !job) {
-      return NextResponse.json({ error: "Provide resume and job description" }, { status: 400 });
+      return NextResponse.json({ error: "Provide resume and job/industry" }, { status: 400 });
     }
 
     const systemPrompt = "You are an expert cover letter writer. Keep it 250–400 words, specific and personable.";
